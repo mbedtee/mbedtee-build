@@ -95,7 +95,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Config.in buildroot/Config.in
 --- buildroot-ori/Config.in
 +++ buildroot/Config.in
-@@ -1014,6 +1014,8 @@ source "system/Config.in"
+@@ -1026,6 +1026,8 @@ source "system/Config.in"
  
  source "linux/Config.in"
  
@@ -780,7 +780,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_ROOTFS_MERGED_USR=y
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
@@ -878,7 +878,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_ROOTFS_MERGED_USR=y
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
@@ -909,7 +909,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv32_defconfig buildroot/configs/mbedtee_qemu_virt_riscv32_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv32_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv32_defconfig
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,33 @@
 +BR2_riscv=y
 +BR2_RISCV_32=y
 +BR2_TOOLCHAIN_EXTERNAL=y
@@ -926,6 +926,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_INIT_NONE=y
 +# BR2_TARGET_ENABLE_ROOT_LOGIN is not set
 +# BR2_TARGET_GENERIC_GETTY is not set
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_PACKAGE_MBEDTEE=y
@@ -1030,7 +1031,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv64_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv64_defconfig
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,32 @@
 +BR2_riscv=y
 +BR2_TOOLCHAIN_EXTERNAL=y
 +BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_GLIBC_STABLE=y
@@ -1046,6 +1047,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_INIT_NONE=y
 +# BR2_TARGET_ENABLE_ROOT_LOGIN is not set
 +# BR2_TARGET_GENERIC_GETTY is not set
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_PACKAGE_MBEDTEE=y
@@ -1325,7 +1327,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca15_defconfig buildroot/configs/mbedtee_vexpress_ca15_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca15_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca15_defconfig
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +BR2_arm=y
 +BR2_cortex_a15=y
 +BR2_ARM_FPU_VFPV3D16=y
@@ -1368,6 +1370,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_TARGET_ROOTFS_CPIO_GZIP=y
 +BR2_TARGET_ROOTFS_INITRAMFS=y
 +# BR2_TARGET_ROOTFS_TAR is not set
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
@@ -1660,7 +1663,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca78_defconfig buildroot/configs/mbedtee_vexpress_ca78_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca78_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca78_defconfig
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,43 @@
 +BR2_aarch64=y
 +BR2_cortex_a78=y
 +BR2_TOOLCHAIN_EXTERNAL=y
@@ -1699,6 +1702,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_TARGET_ROOTFS_CPIO_GZIP=y
 +BR2_TARGET_ROOTFS_INITRAMFS=y
 +# BR2_TARGET_ROOTFS_TAR is not set
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
@@ -1706,7 +1710,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Makefile buildroot/Makefile
 --- buildroot-ori/Makefile
 +++ buildroot/Makefile
-@@ -551,6 +551,7 @@ include $(sort $(wildcard package/*/*.mk
+@@ -544,6 +544,7 @@ include $(sort $(wildcard package/*/*.mk
  
  include boot/common.mk
  include linux/linux.mk
@@ -18583,7 +18587,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/post-image.sh buildroot/tee/linux/post-image.sh
 --- buildroot-ori/tee/linux/post-image.sh
 +++ buildroot/tee/linux/post-image.sh
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,83 @@
 +#!/bin/sh
 +# Buildroot post-image script: Create eMMC image with boot, RPMB, and user partitions
 +# Place this file into your directory and set BR2_ROOTFS_POST_IMAGE_SCRIPT to it.
@@ -18661,6 +18665,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +echo ""
 +echo "eMMC image created: $OUTPUT_IMG"
++
++# The FAT volume backing the virtio-blk disk (/data in the TEE) is built by
++# tee/post-image.sh. Boards with an eMMC list both scripts:
++#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
 +
 +exit 0
 \ No newline at end of file
@@ -19310,6 +19318,64 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/mbedtee/mbedtee-ta/*/*.mk))
+diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/post-image.sh buildroot/tee/post-image.sh
+--- buildroot-ori/tee/post-image.sh
++++ buildroot/tee/post-image.sh
+@@ -0,0 +1,54 @@
++#!/bin/sh
++# Buildroot post-image script: block device volume for /data
++#
++# For the boards that carry no eMMC, the TEE still wants a /data volume:
++# CONFIG_FATFS_DISK mounts a block device there, and QEMU hands it the
++# image with
++#   -drive file=output/images/data.img,if=none,format=raw,id=vblk0
++#   -device virtio-blk-device,drive=vblk0
++#
++# Point BR2_ROOTFS_POST_IMAGE_SCRIPT at this file. The eMMC boards get the
++# same volume by listing this script after their own:
++#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
++#
++# DATA_IMAGE picks what the image holds:
++#
++#   blank   all zeroes. The TEE writes the file system itself on the first
++#           boot, which is the only way a volume behind the block layer's
++#           encrypted view can be created: the host has no key.
++#   fat32   an empty FAT volume made here with mkfs.vfat, for builds that
++#           want to exercise the host made layout instead.
++#
++# Either way the volume starts empty; the TEE creates what it needs
++# (/data/mbedtest) on the first boot.
++
++set -e
++
++DATA_IMG="$BINARIES_DIR/data.img"
++DATA_SIZE_KB="${DATA_SIZE_KB:-16384}"
++DATA_IMAGE="${DATA_IMAGE:-blank}"
++
++case "$DATA_IMAGE" in
++blank)
++	rm -f "$DATA_IMG"
++	dd if=/dev/zero of="$DATA_IMG" bs=1024 count="$DATA_SIZE_KB" \
++		status=none
++	echo ""
++	echo "blank data volume created: $DATA_IMG ($DATA_SIZE_KB KB)"
++	;;
++fat32)
++	MKFS_VFAT="$HOST_DIR/sbin/mkfs.vfat"
++	if [ ! -x "$MKFS_VFAT" ]; then
++		echo "WARNING: host-dosfstools missing, no $DATA_IMG" >&2
++		exit 0
++	fi
++	rm -f "$DATA_IMG"
++	"$MKFS_VFAT" -F 32 -n MBEDTEE -C "$DATA_IMG" "$DATA_SIZE_KB" >/dev/null
++	echo ""
++	echo "FAT data volume created: $DATA_IMG ($DATA_SIZE_KB KB, empty, label MBEDTEE)"
++	;;
++*)
++	echo "ERROR: DATA_IMAGE must be blank or fat32, not '$DATA_IMAGE'" >&2
++	exit 1
++	;;
++esac
 diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/Config.in buildroot/toolchain/Config.in
 --- buildroot-ori/toolchain/Config.in
 +++ buildroot/toolchain/Config.in
