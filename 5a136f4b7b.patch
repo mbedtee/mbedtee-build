@@ -1,4 +1,4 @@
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch buildroot/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch buildroot/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch
 --- buildroot-ori/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch
 +++ buildroot/boot/opensbi/0001-fix-andes-plmt-plicsw-hart-count.patch
 @@ -0,0 +1,76 @@
@@ -78,7 +78,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 + 
 + 	return 0;
 + }
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/boot/opensbi/opensbi.mk buildroot/boot/opensbi/opensbi.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/boot/opensbi/opensbi.mk buildroot/boot/opensbi/opensbi.mk
 --- buildroot-ori/boot/opensbi/opensbi.mk
 +++ buildroot/boot/opensbi/opensbi.mk
 @@ -42,6 +42,10 @@ OPENSBI_DEPENDENCIES += linux
@@ -92,7 +92,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
  ifeq ($(BR2_TARGET_OPENSBI_UBOOT_PAYLOAD),y)
  OPENSBI_DEPENDENCIES += uboot
  OPENSBI_MAKE_ENV += FW_PAYLOAD_PATH="$(BINARIES_DIR)/u-boot.bin"
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Config.in buildroot/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Config.in buildroot/Config.in
 --- buildroot-ori/Config.in
 +++ buildroot/Config.in
 @@ -1026,6 +1026,8 @@ source "system/Config.in"
@@ -104,7 +104,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
  source "package/Config.in"
  
  source "fs/Config.in"
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_defconfig
 @@ -0,0 +1,32 @@
@@ -140,7 +140,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_defconfig
 @@ -0,0 +1,32 @@
@@ -176,7 +176,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv32_imsic_linux_defconfig
 @@ -0,0 +1,46 @@
@@ -199,7 +199,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv32_qemu_virt_linux_config"
@@ -226,7 +226,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_defconfig
 @@ -0,0 +1,31 @@
@@ -261,7 +261,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_defconfig
 @@ -0,0 +1,31 @@
@@ -296,7 +296,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig
 +++ buildroot/configs/mbedtee_qemu_andes_ae350_riscv64_imsic_linux_defconfig
 @@ -0,0 +1,46 @@
@@ -319,7 +319,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -346,10 +346,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_ast2600_defconfig buildroot/configs/mbedtee_qemu_ast2600_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_ast2600_defconfig buildroot/configs/mbedtee_qemu_ast2600_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_ast2600_defconfig
 +++ buildroot/configs/mbedtee_qemu_ast2600_defconfig
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,48 @@
 +BR2_arm=y
 +BR2_cortex_a7=y
 +BR2_ARM_FPU_VFPV3D16=y
@@ -371,7 +371,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config"
@@ -396,7 +396,9 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_ast2700_defconfig buildroot/configs/mbedtee_qemu_ast2700_defconfig
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-nor.sh"
++BR2_ROOTFS_POST_SCRIPT_ARGS="65536 65536"
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_ast2700_defconfig buildroot/configs/mbedtee_qemu_ast2700_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_ast2700_defconfig
 +++ buildroot/configs/mbedtee_qemu_ast2700_defconfig
 @@ -0,0 +1,42 @@
@@ -420,7 +422,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config"
@@ -442,7 +444,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_imx7d_defconfig buildroot/configs/mbedtee_qemu_imx7d_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_imx7d_defconfig buildroot/configs/mbedtee_qemu_imx7d_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_imx7d_defconfig
 +++ buildroot/configs/mbedtee_qemu_imx7d_defconfig
 @@ -0,0 +1,46 @@
@@ -467,7 +469,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config"
@@ -492,7 +494,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_malta_mips32r2_defconfig buildroot/configs/mbedtee_qemu_malta_mips32r2_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_malta_mips32r2_defconfig buildroot/configs/mbedtee_qemu_malta_mips32r2_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_malta_mips32r2_defconfig
 +++ buildroot/configs/mbedtee_qemu_malta_mips32r2_defconfig
 @@ -0,0 +1,31 @@
@@ -527,7 +529,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig buildroot/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig buildroot/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig
 +++ buildroot/configs/mbedtee_qemu_microblaze_v_riscv32_defconfig
 @@ -0,0 +1,30 @@
@@ -561,7 +563,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig buildroot/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig buildroot/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig
 +++ buildroot/configs/mbedtee_qemu_microblaze_v_riscv64_defconfig
 @@ -0,0 +1,29 @@
@@ -594,7 +596,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_raspi4b_defconfig buildroot/configs/mbedtee_qemu_raspi4b_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_raspi4b_defconfig buildroot/configs/mbedtee_qemu_raspi4b_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_raspi4b_defconfig
 +++ buildroot/configs/mbedtee_qemu_raspi4b_defconfig
 @@ -0,0 +1,42 @@
@@ -618,7 +620,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config"
@@ -640,10 +642,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv32_defconfig buildroot/configs/mbedtee_qemu_sifive_u_riscv32_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv32_defconfig buildroot/configs/mbedtee_qemu_sifive_u_riscv32_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv32_defconfig
 +++ buildroot/configs/mbedtee_qemu_sifive_u_riscv32_defconfig
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,34 @@
 +BR2_riscv=y
 +BR2_RISCV_32=y
 +BR2_TOOLCHAIN_EXTERNAL=y
@@ -676,10 +678,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv64_defconfig buildroot/configs/mbedtee_qemu_sifive_u_riscv64_defconfig
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-nor.sh"
++BR2_ROOTFS_POST_SCRIPT_ARGS="32768"
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv64_defconfig buildroot/configs/mbedtee_qemu_sifive_u_riscv64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_sifive_u_riscv64_defconfig
 +++ buildroot/configs/mbedtee_qemu_sifive_u_riscv64_defconfig
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,34 @@
 +BR2_riscv=y
 +BR2_TOOLCHAIN_EXTERNAL=y
 +BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_GLIBC_STABLE=y
@@ -712,7 +716,9 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_aarch64_defconfig buildroot/configs/mbedtee_qemu_virt_aarch64_defconfig
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-nor.sh"
++BR2_ROOTFS_POST_SCRIPT_ARGS="32768"
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_aarch64_defconfig buildroot/configs/mbedtee_qemu_virt_aarch64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_aarch64_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_aarch64_defconfig
 @@ -0,0 +1,42 @@
@@ -736,7 +742,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_virt_linux_config"
@@ -758,7 +764,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig buildroot/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig buildroot/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_aarch64_emmc_defconfig
 @@ -0,0 +1,43 @@
@@ -780,10 +786,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_ROOTFS_MERGED_USR=y
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config"
@@ -805,7 +811,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_arm_defconfig buildroot/configs/mbedtee_qemu_virt_arm_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_arm_defconfig buildroot/configs/mbedtee_qemu_virt_arm_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_arm_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_arm_defconfig
 @@ -0,0 +1,46 @@
@@ -830,7 +836,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_virt_linux_config"
@@ -855,7 +861,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_arm_emmc_defconfig buildroot/configs/mbedtee_qemu_virt_arm_emmc_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_arm_emmc_defconfig buildroot/configs/mbedtee_qemu_virt_arm_emmc_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_arm_emmc_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_arm_emmc_defconfig
 @@ -0,0 +1,47 @@
@@ -878,10 +884,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_ROOTFS_MERGED_USR=y
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config"
@@ -906,7 +912,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv32_defconfig buildroot/configs/mbedtee_qemu_virt_riscv32_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv32_defconfig buildroot/configs/mbedtee_qemu_virt_riscv32_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv32_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv32_defconfig
 @@ -0,0 +1,33 @@
@@ -926,7 +932,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_INIT_NONE=y
 +# BR2_TARGET_ENABLE_ROOT_LOGIN is not set
 +# BR2_TARGET_GENERIC_GETTY is not set
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-blk.sh"
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_PACKAGE_MBEDTEE=y
@@ -943,7 +949,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv32_imsic_linux_defconfig
 @@ -0,0 +1,46 @@
@@ -966,7 +972,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv32_qemu_virt_linux_config"
@@ -993,7 +999,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv64_aplic_defconfig
 @@ -0,0 +1,31 @@
@@ -1028,7 +1034,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv64_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv64_defconfig
 @@ -0,0 +1,32 @@
@@ -1047,7 +1053,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_INIT_NONE=y
 +# BR2_TARGET_ENABLE_ROOT_LOGIN is not set
 +# BR2_TARGET_GENERIC_GETTY is not set
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-blk.sh"
 +# BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_PACKAGE_MBEDTEE=y
@@ -1064,7 +1070,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv64_imsic_linux_defconfig
 @@ -0,0 +1,45 @@
@@ -1086,7 +1092,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -1113,7 +1119,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig buildroot/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig
 +++ buildroot/configs/mbedtee_qemu_virt_riscv64_thead_c906_defconfig
 @@ -0,0 +1,31 @@
@@ -1148,7 +1154,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig buildroot/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig buildroot/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig
 +++ buildroot/configs/mbedtee_qemu_xiangshan_kmh_linux_defconfig
 @@ -0,0 +1,45 @@
@@ -1170,7 +1176,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -1197,7 +1203,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xlnx_versal_virt_defconfig buildroot/configs/mbedtee_qemu_xlnx_versal_virt_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xlnx_versal_virt_defconfig buildroot/configs/mbedtee_qemu_xlnx_versal_virt_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_xlnx_versal_virt_defconfig
 +++ buildroot/configs/mbedtee_qemu_xlnx_versal_virt_defconfig
 @@ -0,0 +1,42 @@
@@ -1221,7 +1227,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config"
@@ -1243,10 +1249,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xlnx_zcu102_defconfig buildroot/configs/mbedtee_qemu_xlnx_zcu102_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_qemu_xlnx_zcu102_defconfig buildroot/configs/mbedtee_qemu_xlnx_zcu102_defconfig
 --- buildroot-ori/configs/mbedtee_qemu_xlnx_zcu102_defconfig
 +++ buildroot/configs/mbedtee_qemu_xlnx_zcu102_defconfig
-@@ -0,0 +1,42 @@
+@@ -0,0 +1,44 @@
 +BR2_aarch64=y
 +BR2_cortex_a72=y
 +BR2_TOOLCHAIN_EXTERNAL=y
@@ -1267,7 +1273,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config"
@@ -1289,7 +1295,9 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_salix_mips74k_defconfig buildroot/configs/mbedtee_salix_mips74k_defconfig
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-nor.sh"
++BR2_ROOTFS_POST_SCRIPT_ARGS="65536"
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_salix_mips74k_defconfig buildroot/configs/mbedtee_salix_mips74k_defconfig
 --- buildroot-ori/configs/mbedtee_salix_mips74k_defconfig
 +++ buildroot/configs/mbedtee_salix_mips74k_defconfig
 @@ -0,0 +1,31 @@
@@ -1324,7 +1332,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca15_defconfig buildroot/configs/mbedtee_vexpress_ca15_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca15_defconfig buildroot/configs/mbedtee_vexpress_ca15_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca15_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca15_defconfig
 @@ -0,0 +1,47 @@
@@ -1349,7 +1357,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config"
@@ -1370,12 +1378,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_TARGET_ROOTFS_CPIO_GZIP=y
 +BR2_TARGET_ROOTFS_INITRAMFS=y
 +# BR2_TARGET_ROOTFS_TAR is not set
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-blk.sh"
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig buildroot/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig buildroot/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca17x4_ca7x4_defconfig
 @@ -0,0 +1,46 @@
@@ -1400,7 +1408,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config"
@@ -1425,7 +1433,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig buildroot/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig buildroot/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca510x4_ca710x4_defconfig
 @@ -0,0 +1,42 @@
@@ -1449,7 +1457,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1471,7 +1479,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca53_defconfig buildroot/configs/mbedtee_vexpress_ca53_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca53_defconfig buildroot/configs/mbedtee_vexpress_ca53_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca53_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca53_defconfig
 @@ -0,0 +1,41 @@
@@ -1494,7 +1502,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1516,7 +1524,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca5_defconfig buildroot/configs/mbedtee_vexpress_ca5_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca5_defconfig buildroot/configs/mbedtee_vexpress_ca5_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca5_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca5_defconfig
 @@ -0,0 +1,48 @@
@@ -1543,7 +1551,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config"
@@ -1568,7 +1576,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca65_defconfig buildroot/configs/mbedtee_vexpress_ca65_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca65_defconfig buildroot/configs/mbedtee_vexpress_ca65_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca65_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca65_defconfig
 @@ -0,0 +1,42 @@
@@ -1592,7 +1600,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1614,7 +1622,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig buildroot/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig buildroot/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca73x4_ca53x4_defconfig
 @@ -0,0 +1,42 @@
@@ -1638,7 +1646,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1660,7 +1668,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca78_defconfig buildroot/configs/mbedtee_vexpress_ca78_defconfig
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/configs/mbedtee_vexpress_ca78_defconfig buildroot/configs/mbedtee_vexpress_ca78_defconfig
 --- buildroot-ori/configs/mbedtee_vexpress_ca78_defconfig
 +++ buildroot/configs/mbedtee_vexpress_ca78_defconfig
 @@ -0,0 +1,43 @@
@@ -1684,7 +1692,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.2.9"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1702,12 +1710,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +BR2_TARGET_ROOTFS_CPIO_GZIP=y
 +BR2_TARGET_ROOTFS_INITRAMFS=y
 +# BR2_TARGET_ROOTFS_TAR is not set
-+BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image.sh"
++BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-blk.sh"
 +BR2_PACKAGE_HOST_DOSFSTOOLS=y
 +BR2_PACKAGE_HOST_DTC=y
 +BR2_PACKAGE_HOST_MKPASSWD=y
 +BR2_PACKAGE_HOST_MTOOLS=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Makefile buildroot/Makefile
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/Makefile buildroot/Makefile
 --- buildroot-ori/Makefile
 +++ buildroot/Makefile
 @@ -544,6 +544,7 @@ include $(sort $(wildcard package/*/*.mk
@@ -1718,7 +1726,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
  include fs/common.mk
  
  # If using a br2-external tree, the BR2_EXTERNAL_$(NAME)_PATH variables
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/package/busybox/inittab buildroot/package/busybox/inittab
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/package/busybox/inittab buildroot/package/busybox/inittab
 --- buildroot-ori/package/busybox/inittab
 +++ buildroot/package/busybox/inittab
 @@ -29,7 +29,7 @@ null::sysinit:/bin/ln -sf /proc/self/fd/
@@ -1730,12 +1738,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
  
  # Stuff to do for the 3-finger salute
  #::ctrlaltdel:/sbin/reboot
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/common.mk buildroot/tee/common.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/common.mk buildroot/tee/common.mk
 --- buildroot-ori/tee/common.mk
 +++ buildroot/tee/common.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/*/*.mk))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/Config.in buildroot/tee/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/Config.in buildroot/tee/Config.in
 --- buildroot-ori/tee/Config.in
 +++ buildroot/tee/Config.in
 @@ -0,0 +1,8 @@
@@ -1747,17 +1755,17 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +endmenu
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/common.mk buildroot/tee/linux/common.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/common.mk buildroot/tee/linux/common.mk
 --- buildroot-ori/tee/linux/common.mk
 +++ buildroot/tee/linux/common.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/linux/*/*.mk))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/Config.in buildroot/tee/linux/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/Config.in buildroot/tee/linux/Config.in
 --- buildroot-ori/tee/linux/Config.in
 +++ buildroot/tee/linux/Config.in
 @@ -0,0 +1 @@
 +source "tee/linux/mbedtee-linux-dts/Config.in"
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config
 +++ buildroot/tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config
 @@ -0,0 +1,102 @@
@@ -1863,7 +1871,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config
 +++ buildroot/tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config
 @@ -0,0 +1,102 @@
@@ -1969,7 +1977,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_config buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_config
 +++ buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_config
 @@ -0,0 +1,101 @@
@@ -2074,7 +2082,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config
 +++ buildroot/tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config
 @@ -0,0 +1,109 @@
@@ -2187,7 +2195,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config buildroot/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config buildroot/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config
 +++ buildroot/tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config
 @@ -0,0 +1,101 @@
@@ -2292,7 +2300,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config buildroot/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config buildroot/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config
 +++ buildroot/tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config
 @@ -0,0 +1,100 @@
@@ -2396,7 +2404,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config
 @@ -0,0 +1,94 @@
@@ -2494,7 +2502,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config
 @@ -0,0 +1,95 @@
@@ -2593,7 +2601,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_config
 @@ -0,0 +1,92 @@
@@ -2689,7 +2697,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config
 @@ -0,0 +1,97 @@
@@ -2790,7 +2798,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config
 @@ -0,0 +1,97 @@
@@ -2891,7 +2899,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config
 @@ -0,0 +1,92 @@
@@ -2987,7 +2995,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_vexpress_linux_config buildroot/tee/linux/linux-configs/armv8a_vexpress_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/armv8a_vexpress_linux_config buildroot/tee/linux/linux-configs/armv8a_vexpress_linux_config
 --- buildroot-ori/tee/linux/linux-configs/armv8a_vexpress_linux_config
 +++ buildroot/tee/linux/linux-configs/armv8a_vexpress_linux_config
 @@ -0,0 +1,92 @@
@@ -3083,7 +3091,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_STRICT_DEVMEM is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/riscv32_qemu_virt_linux_config buildroot/tee/linux/linux-configs/riscv32_qemu_virt_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/riscv32_qemu_virt_linux_config buildroot/tee/linux/linux-configs/riscv32_qemu_virt_linux_config
 --- buildroot-ori/tee/linux/linux-configs/riscv32_qemu_virt_linux_config
 +++ buildroot/tee/linux/linux-configs/riscv32_qemu_virt_linux_config
 @@ -0,0 +1,130 @@
@@ -3217,7 +3225,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 +CONFIG_MEMTEST=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/riscv64_qemu_virt_linux_config buildroot/tee/linux/linux-configs/riscv64_qemu_virt_linux_config
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-configs/riscv64_qemu_virt_linux_config buildroot/tee/linux/linux-configs/riscv64_qemu_virt_linux_config
 --- buildroot-ori/tee/linux/linux-configs/riscv64_qemu_virt_linux_config
 +++ buildroot/tee/linux/linux-configs/riscv64_qemu_virt_linux_config
 @@ -0,0 +1,130 @@
@@ -3351,7 +3359,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +# CONFIG_FTRACE is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 +CONFIG_MEMTEST=y
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0000-cover-letter.patch buildroot/tee/linux/linux-patches/0000-cover-letter.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0000-cover-letter.patch buildroot/tee/linux/linux-patches/0000-cover-letter.patch
 --- buildroot-ori/tee/linux/linux-patches/0000-cover-letter.patch
 +++ buildroot/tee/linux/linux-patches/0000-cover-letter.patch
 @@ -0,0 +1,137 @@
@@ -3492,7 +3500,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch buildroot/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch buildroot/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch
 --- buildroot-ori/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch
 +++ buildroot/tee/linux/linux-patches/0001-dt-bindings-vendor-prefixes-add-mbedtee.patch
 @@ -0,0 +1,30 @@
@@ -3526,7 +3534,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch buildroot/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch buildroot/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch
 --- buildroot-ori/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch
 +++ buildroot/tee/linux/linux-patches/0002-dt-bindings-firmware-add-mbedtee-tee-binding.patch
 @@ -0,0 +1,159 @@
@@ -3689,7 +3697,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch buildroot/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch buildroot/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch
 --- buildroot-ori/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch
 +++ buildroot/tee/linux/linux-patches/0003-tee-add-MbedTEE-driver.patch
 @@ -0,0 +1,3645 @@
@@ -7338,7 +7346,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch buildroot/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch buildroot/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch
 --- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch
 +++ buildroot/tee/linux/linux-patches/mbedtee-linux-6.16.6.patch
 @@ -0,0 +1,3732 @@
@@ -11074,7 +11082,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch buildroot/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch buildroot/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch
 --- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch
 +++ buildroot/tee/linux/linux-patches/mbedtee-linux-6.19.6.patch
 @@ -0,0 +1,3731 @@
@@ -14809,13 +14817,13 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.2.9.patch buildroot/tee/linux/linux-patches/mbedtee-linux-7.2.9.patch
---- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.2.9.patch
-+++ buildroot/tee/linux/linux-patches/mbedtee-linux-7.2.9.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch buildroot/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
+--- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
++++ buildroot/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
 @@ -0,0 +1,3728 @@
-+From f47d68b80b5afe9d47df21a4d36760b77a640fc8 Mon Sep 17 00:00:00 2001
++From fbde248ed4bd74147be6b47e83f4f1a3da95eb53 Mon Sep 17 00:00:00 2001
 +From: Xing Loong <xing.xl.loong@gmail.com>
-+Date: Wed, 7 Oct 2026 19:43:54 +0800
++Date: Sat, 5 Dec 2026 00:14:08 +0800
 +Subject: [PATCH] tee: add MbedTEE driver
 +
 +This patch adds a Linux TEE driver that communicates with
@@ -14985,10 +14993,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 ++        };
 ++    };
 +diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+index 396044f..9f9a22c 100644
++index 9bee5ce..1c77f1d 100644
 +--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 ++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+@@ -1019,6 +1019,8 @@ patternProperties:
++@@ -1053,6 +1053,8 @@ patternProperties:
 +     description: Maxtor Corporation
 +   "^mayqueen,.*":
 +     description: Mayqueen Technologies Ltd.
@@ -15168,10 +15176,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 ++- [2] ARM SMC Calling Convention: https://developer.arm.com/architectures/system-architectures/software-standards/smccc
 ++- [3] RISC-V IMSIC specification: https://github.com/riscv/riscv-aia
 +diff --git a/MAINTAINERS b/MAINTAINERS
-+index 95cd976..0760b33 100644
++index 782389b..742599a 100644
 +--- a/MAINTAINERS
 ++++ b/MAINTAINERS
-+@@ -16098,6 +16098,15 @@ F:	Documentation/devicetree/bindings/net/dsa/maxlinear,mxl862xx.yaml
++@@ -16250,6 +16250,15 @@ F:	Documentation/devicetree/bindings/net/dsa/maxlinear,mxl862xx.yaml
 + F:	drivers/net/dsa/mxl862xx/
 + F:	net/dsa/tag_mxl862xx.c
 + 
@@ -18541,7 +18549,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +-- 
 +2.43.0
 +
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/mbedtee-linux-dts/Config.in buildroot/tee/linux/mbedtee-linux-dts/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/mbedtee-linux-dts/Config.in buildroot/tee/linux/mbedtee-linux-dts/Config.in
 --- buildroot-ori/tee/linux/mbedtee-linux-dts/Config.in
 +++ buildroot/tee/linux/mbedtee-linux-dts/Config.in
 @@ -0,0 +1,5 @@
@@ -18550,7 +18558,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_LINUX_KERNEL
 +	help
 +	  DTS for REE Linux which runs alongside MbedTEE
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk buildroot/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk buildroot/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk
 --- buildroot-ori/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk
 +++ buildroot/tee/linux/mbedtee-linux-dts/mbedtee-linux-dts.mk
 @@ -0,0 +1,30 @@
@@ -18584,9 +18592,9 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/post-image.sh buildroot/tee/linux/post-image.sh
---- buildroot-ori/tee/linux/post-image.sh
-+++ buildroot/tee/linux/post-image.sh
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/post-image-emmc.sh buildroot/tee/linux/post-image-emmc.sh
+--- buildroot-ori/tee/linux/post-image-emmc.sh
++++ buildroot/tee/linux/post-image-emmc.sh
 @@ -0,0 +1,83 @@
 +#!/bin/sh
 +# Buildroot post-image script: Create eMMC image with boot, RPMB, and user partitions
@@ -18667,12 +18675,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +echo "eMMC image created: $OUTPUT_IMG"
 +
 +# The FAT volume backing the virtio-blk disk (/data in the TEE) is built by
-+# tee/post-image.sh. Boards with an eMMC list both scripts:
-+#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
++# tee/post-image-blk.sh. Boards with an eMMC list both scripts:
++#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +
 +exit 0
 \ No newline at end of file
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/Config.in buildroot/tee/mbedtee/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/Config.in buildroot/tee/mbedtee/Config.in
 --- buildroot-ori/tee/mbedtee/Config.in
 +++ buildroot/tee/mbedtee/Config.in
 @@ -0,0 +1,32 @@
@@ -18708,7 +18716,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	string "mbedtee defconfig"
 +
 +endif
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-api/Config.in buildroot/tee/mbedtee/mbedtee-client-api/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-api/Config.in buildroot/tee/mbedtee/mbedtee-client-api/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-client-api/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-client-api/Config.in
 @@ -0,0 +1,5 @@
@@ -18717,7 +18725,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default y
 +   	help
 +		MbedTEE - GlobalPlatform Client API
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk buildroot/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk buildroot/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk
 +++ buildroot/tee/mbedtee/mbedtee-client-api/mbedtee-client-api.mk
 @@ -0,0 +1,49 @@
@@ -18770,7 +18778,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/Config.in buildroot/tee/mbedtee/mbedtee-client-app/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/Config.in buildroot/tee/mbedtee/mbedtee-client-app/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-client-app/Config.in
 @@ -0,0 +1,11 @@
@@ -18785,12 +18793,12 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +source "tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in"
 +
 +endif
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk
 +++ buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-client-app.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/mbedtee/mbedtee-client-app/*/*.mk))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/Config.in
 @@ -0,0 +1,5 @@
@@ -18799,7 +18807,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default n
 +   	help
 +		GlobalPlatform TestSuite @ REE
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk
 +++ buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-globalplatform-client/mbedtee-globalplatform-client.mk
 @@ -0,0 +1,30 @@
@@ -18833,7 +18841,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/Config.in
 @@ -0,0 +1,5 @@
@@ -18842,7 +18850,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default n
 +   	help
 +		HelloWorld Client APP @ REE
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk
 +++ buildroot/tee/mbedtee/mbedtee-client-app/mbedtee-helloworld-client/mbedtee-helloworld-client.mk
 @@ -0,0 +1,30 @@
@@ -18876,7 +18884,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/Config.in buildroot/tee/mbedtee/mbedtee-crypto/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/Config.in buildroot/tee/mbedtee/mbedtee-crypto/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-crypto/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-crypto/Config.in
 @@ -0,0 +1,5 @@
@@ -18885,10 +18893,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default n
 +   	help
 +		mbedtee - CryptoTool for crypt/signing TA
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk buildroot/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk buildroot/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
 +++ buildroot/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,52 @@
 +# =========================================================
 +# MBEDTEE CRYPTO
 +# =========================================================
@@ -18901,12 +18909,19 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +MBEDTEE_CRYPTO_TARGET_DIR = $(HOST_DIR)/usr/bin
 +
-+MBEDTEE_CRYPTO_PORTFILE = $(MBEDTEE_CRYPTO_TARGET_DIR)/cryptoserver.port
++MBEDTEE_CRYPTO_SERVER = $(MBEDTEE_CRYPTO_DIR)/server/cryptoserver
++MBEDTEE_CRYPTO_SERVER_PORT = $(MBEDTEE_CRYPTO_DIR)/server/cryptoserver.port
 +
-+MBEDTEE_CRYPTO_TOOL = $(MBEDTEE_CRYPTO_TARGET_DIR)/cryptoclient --port $$(cat $(MBEDTEE_CRYPTO_PORTFILE))
++MBEDTEE_CRYPTO_TOOL = $(MBEDTEE_CRYPTO_TARGET_DIR)/cryptoclient \
++	--port $$(cat $(MBEDTEE_CRYPTO_SERVER_PORT))
++
++define MBEDTEE_CRYPTO_ENSURE_SERVER
++	@pgrep -f '^$(MBEDTEE_CRYPTO_SERVER)$$' > /dev/null || { \
++		$(MBEDTEE_CRYPTO_SERVER); sleep 1; }
++endef
 +
 +define MBEDTEE_CRYPTO_KILL
-+	$(shell pkill -9 -f "$(@D)/server/cryptoserver" 2>/dev/null; sleep 1)
++	$(shell pkill -9 -f '^$(@D)/server/cryptoserver$$' 2>/dev/null; sleep 1)
 +endef
 +
 +define MBEDTEE_CRYPTO_BUILD_CMDS
@@ -18928,19 +18943,18 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +define MBEDTEE_CRYPTO_INSTALL_TARGET_CMDS
 +	$(MBEDTEE_CRYPTO_KILL)
-+	$(shell $(@D)/server/cryptoserver)
++	$(MBEDTEE_CRYPTO_ENSURE_SERVER)
 +	$(MBEDTEE_CRYPTO_KEYGEN)
 +	$(INSTALL) -D -m 0777 $(@D)/client/cryptoclient $(MBEDTEE_CRYPTO_TARGET_DIR)
-+	$(INSTALL) -D -m 0777 $(@D)/server/cryptoserver.port $(MBEDTEE_CRYPTO_TARGET_DIR)
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee.mk buildroot/tee/mbedtee/mbedtee.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee.mk buildroot/tee/mbedtee/mbedtee.mk
 --- buildroot-ori/tee/mbedtee/mbedtee.mk
 +++ buildroot/tee/mbedtee/mbedtee.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/mbedtee/*/*.mk))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-os/Config.in buildroot/tee/mbedtee/mbedtee-os/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-os/Config.in buildroot/tee/mbedtee/mbedtee-os/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-os/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-os/Config.in
 @@ -0,0 +1,4 @@
@@ -18948,10 +18962,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	bool "mbedtee OS"
 +	help
 +	  with mbedtee system support
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-os/mbedtee-os.mk buildroot/tee/mbedtee/mbedtee-os/mbedtee-os.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-os/mbedtee-os.mk buildroot/tee/mbedtee/mbedtee-os/mbedtee-os.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-os/mbedtee-os.mk
 +++ buildroot/tee/mbedtee/mbedtee-os/mbedtee-os.mk
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,124 @@
 +# =========================================================
 +# MBEDTEE OS
 +# =========================================================
@@ -19037,6 +19051,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +define MBEDTEE_OS_BUILD_CMDS
 +	@rm -f $(MBEDTEE_OS_DIR)/.stamp_rsynced
 +	$(MBEDTEE_OS_INSTALL_STAGING_CMDS)
++	$(MBEDTEE_CRYPTO_ENSURE_SERVER)
 +	$(MBEDTEE_OS_FETCH_KEYS)
 +	$(MBEDTEE_OS_GENERATE_LIBRARY)
 +endef
@@ -19075,7 +19090,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-supp/Config.in buildroot/tee/mbedtee/mbedtee-supp/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-supp/Config.in buildroot/tee/mbedtee/mbedtee-supp/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-supp/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-supp/Config.in
 @@ -0,0 +1,6 @@
@@ -19085,7 +19100,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +   	help
 +		build a linux daemon to handle the mbedtee requests
 +		(handles the requests in Linux userspace, e.g. REEFS) 
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk buildroot/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk buildroot/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk
 +++ buildroot/tee/mbedtee/mbedtee-supp/mbedtee-supp.mk
 @@ -0,0 +1,28 @@
@@ -19117,7 +19132,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-ta/Config.in
 @@ -0,0 +1,12 @@
@@ -19133,7 +19148,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +source "tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in"
 +
 +endif
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/Config.in
 @@ -0,0 +1,5 @@
@@ -19142,10 +19157,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default n
 +   	help
 +		TA - GlobalPlatform TEE test suite
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,93 @@
 +# =========================================================
 +# MBEDTEE GlobalPlatform TestSuite TAs
 +# =========================================================
@@ -19230,6 +19245,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +define MBEDTEE_GLOBALPLATFORM_TA_BUILD_CMDS
 +	$(BR2_MAKE) $(MBEDTEE_GLOBALPLATFORM_TA_MAKE_FLAGS) -C $(@D) all
++	$(MBEDTEE_CRYPTO_ENSURE_SERVER)
 +	$(MBEDTEE_GLOBALPLATFORM_TA_CRYPTO_CMDS)
 +endef
 +
@@ -19238,7 +19254,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/Config.in
 @@ -0,0 +1,5 @@
@@ -19247,10 +19263,10 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	default n
 +   	help
 +		TA - Hello World
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-helloworld-ta/mbedtee-helloworld-ta.mk
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,63 @@
 +# =========================================================
 +# MBEDTEE HelloWorld TA
 +# =========================================================
@@ -19305,6 +19321,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +
 +define MBEDTEE_HELLOWORLD_TA_BUILD_CMDS
 +	$(BR2_MAKE) $(MBEDTEE_HELLOWORLD_TA_MAKE_FLAGS) -C $(@D)
++	$(MBEDTEE_CRYPTO_ENSURE_SERVER)
 +	$(MBEDTEE_HELLOWORLD_TA_CRYPTO_CMDS)
 +endef
 +
@@ -19313,14 +19330,14 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-ta.mk
 @@ -0,0 +1 @@
 +include $(sort $(wildcard tee/mbedtee/mbedtee-ta/*/*.mk))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/post-image.sh buildroot/tee/post-image.sh
---- buildroot-ori/tee/post-image.sh
-+++ buildroot/tee/post-image.sh
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/post-image-blk.sh buildroot/tee/post-image-blk.sh
+--- buildroot-ori/tee/post-image-blk.sh
++++ buildroot/tee/post-image-blk.sh
 @@ -0,0 +1,54 @@
 +#!/bin/sh
 +# Buildroot post-image script: block device volume for /data
@@ -19333,7 +19350,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +#
 +# Point BR2_ROOTFS_POST_IMAGE_SCRIPT at this file. The eMMC boards get the
 +# same volume by listing this script after their own:
-+#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image.sh tee/post-image.sh"
++#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +#
 +# DATA_IMAGE picks what the image holds:
 +#
@@ -19376,7 +19393,53 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	exit 1
 +	;;
 +esac
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/Config.in buildroot/toolchain/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/post-image-nor.sh buildroot/tee/post-image-nor.sh
+--- buildroot-ori/tee/post-image-nor.sh
++++ buildroot/tee/post-image-nor.sh
+@@ -0,0 +1,42 @@
++#!/bin/sh
++# Buildroot post-image script: SPI-NOR flash images
++#
++# A board whose device tree declares an MTD flash needs a backing image, the
++# same way a board with a disk needs data.img: QEMU hands it to the SPI-NOR
++# device the board has, one image per chip select:
++#   -drive if=mtd,index=0,format=raw,file=output/images/flash0.img
++#   -drive if=mtd,index=1,format=raw,file=output/images/flash1.img
++#
++# The images are erased NOR, every byte 0xFF, which is what the chip answers
++# before anything is written: a partition the TEE formats on the first boot
++# reads as blank, and one it leaves alone keeps reading back erased.
++#
++# Buildroot calls this with the images directory first, then whatever the
++# board put in BR2_ROOTFS_POST_SCRIPT_ARGS: the size of each chip in KiB, one
++# number per chip.
++#   BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/post-image-nor.sh"
++#   BR2_ROOTFS_POST_SCRIPT_ARGS="32768"        (one 32 MiB flash)
++#   BR2_ROOTFS_POST_SCRIPT_ARGS="65536 65536"  (two 64 MiB flashes)
++#
++# With no size one 32 MiB chip is made, so a new board works before its
++# defconfig says anything.
++
++set -e
++
++# the images directory buildroot hands over, and not a chip size
++BINARIES_DIR="$1"
++shift
++
++if [ $# -eq 0 ]; then
++	set -- 32768
++fi
++
++i=0
++for size_kb in "$@"; do
++	img="$BINARIES_DIR/flash$i.img"
++	rm -f "$img"
++	dd if=/dev/zero bs=1024 count="$size_kb" 2>/dev/null \
++		| tr '\000' '\377' > "$img"
++	echo "SPI-NOR image created: $img ($size_kb KB, erased)"
++	i=$((i + 1))
++done
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/Config.in buildroot/toolchain/Config.in
 --- buildroot-ori/toolchain/Config.in
 +++ buildroot/toolchain/Config.in
 @@ -60,6 +60,11 @@ endchoice
@@ -19391,7 +19454,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
  
  # Generic toolchain options
  
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/Config.in buildroot/toolchain/toolchain-mbedtee-aarch64/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/Config.in buildroot/toolchain/toolchain-mbedtee-aarch64/Config.in
 --- buildroot-ori/toolchain/toolchain-mbedtee-aarch64/Config.in
 +++ buildroot/toolchain/toolchain-mbedtee-aarch64/Config.in
 @@ -0,0 +1,6 @@
@@ -19401,7 +19464,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_ARM_CPU_ARMV8A || BR2_ARM_CPU_ARMV9A
 +	help
 +	  AArch64 Prebuilt Toolchain with GCC
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash
 --- buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash
 +++ buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.hash
 @@ -0,0 +1,4 @@
@@ -19409,7 +19472,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +sha256 f11a2188717bb3934a4f4d1dfb1bac5d763be4cf59baf2e102e1add077750aa2 aarch64-mbedtee-elf-15.2.0.tar.bz2
 +sha256 0126fea28970582fa0bda04c9d817e4774c9414251b2819ea92ca9160bcbe63a aarch64-mbedtee-elf-16.1.0.tar.bz2
 +sha256 766a32ee41d3f3243bc51d16fd5aa234de067637e5a5fa320ceee5d9cc5e4829 aarch64-mbedtee-elf-16.2.0.tar.bz2
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk
 --- buildroot-ori/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk
 +++ buildroot/toolchain/toolchain-mbedtee-aarch64/toolchain-mbedtee-aarch64.mk
 @@ -0,0 +1,29 @@
@@ -19442,7 +19505,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/Config.in buildroot/toolchain/toolchain-mbedtee-arm/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/Config.in buildroot/toolchain/toolchain-mbedtee-arm/Config.in
 --- buildroot-ori/toolchain/toolchain-mbedtee-arm/Config.in
 +++ buildroot/toolchain/toolchain-mbedtee-arm/Config.in
 @@ -0,0 +1,6 @@
@@ -19452,7 +19515,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_ARM_CPU_ARMV7A
 +	help
 +	  AArch32 Prebuilt Toolchain with GCC
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash
 --- buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash
 +++ buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.hash
 @@ -0,0 +1,4 @@
@@ -19460,7 +19523,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +sha256 9ddccd0720d478ac1eeb89a2e73cff887e5f67c47fa455fd61025526cdd7298b arm-mbedtee-eabi-15.2.0.tar.bz2
 +sha256 bed7277131c299943cfd16ece5939107f0560fff0075c93e20bd61e477ac687b arm-mbedtee-eabi-16.1.0.tar.bz2
 +sha256 78814643b9eafca339173c49ecc42ebcc3c1588e2dd33b68cf1b3bcaea5da81f arm-mbedtee-eabi-16.2.0.tar.bz2
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk
 --- buildroot-ori/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk
 +++ buildroot/toolchain/toolchain-mbedtee-arm/toolchain-mbedtee-arm.mk
 @@ -0,0 +1,29 @@
@@ -19493,7 +19556,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/Config.in buildroot/toolchain/toolchain-mbedtee-mips/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/Config.in buildroot/toolchain/toolchain-mbedtee-mips/Config.in
 --- buildroot-ori/toolchain/toolchain-mbedtee-mips/Config.in
 +++ buildroot/toolchain/toolchain-mbedtee-mips/Config.in
 @@ -0,0 +1,5 @@
@@ -19502,7 +19565,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_mipsel
 +	help
 +	  MIPS32 Prebuilt Toolchain with GCC
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash
 --- buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash
 +++ buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.hash
 @@ -0,0 +1,4 @@
@@ -19510,7 +19573,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +sha256 6747bd834e8ef5d235b9b2e80cd0997d8f8c0ba8d6f04b41868e0736e073946b mips-mbedtee-elf-15.2.0.tar.bz2
 +sha256 57918c433a610583f6d9cda3f8ed30d67002c0e78d710166ac9ab5bcf6b202e7 mips-mbedtee-elf-16.1.0.tar.bz2
 +sha256 9e267fcc94150ceca497e93c64edebb55937e126acbd6f4616c035635d631e43 mips-mbedtee-elf-16.2.0.tar.bz2
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk
 --- buildroot-ori/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk
 +++ buildroot/toolchain/toolchain-mbedtee-mips/toolchain-mbedtee-mips.mk
 @@ -0,0 +1,29 @@
@@ -19543,7 +19606,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/Config.in buildroot/toolchain/toolchain-mbedtee-riscv32/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/Config.in buildroot/toolchain/toolchain-mbedtee-riscv32/Config.in
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv32/Config.in
 +++ buildroot/toolchain/toolchain-mbedtee-riscv32/Config.in
 @@ -0,0 +1,5 @@
@@ -19552,7 +19615,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_riscv && BR2_RISCV_32
 +	help
 +	  RISCV32 Prebuilt Toolchain with GCC
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash
 +++ buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.hash
 @@ -0,0 +1,4 @@
@@ -19560,7 +19623,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +sha256 44913771c63e4ea17ef6733f30428f69dd6e36c693812f03dabf62cb74c0c09e riscv32-mbedtee-elf-15.2.0.tar.bz2
 +sha256 e84ca80ee13fd95e7f9dd07c96ea0c139708303eae1a7a951e1ba961216f4ef5 riscv32-mbedtee-elf-16.1.0.tar.bz2
 +sha256 ddd6abc7034ca08f8c09736b8c1892b4d2b177a29ee8effc4552a65ba8fcebd6 riscv32-mbedtee-elf-16.2.0.tar.bz2
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk
 +++ buildroot/toolchain/toolchain-mbedtee-riscv32/toolchain-mbedtee-riscv32.mk
 @@ -0,0 +1,29 @@
@@ -19593,7 +19656,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +endef
 +
 +$(eval $(generic-package))
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/Config.in buildroot/toolchain/toolchain-mbedtee-riscv64/Config.in
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/Config.in buildroot/toolchain/toolchain-mbedtee-riscv64/Config.in
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv64/Config.in
 +++ buildroot/toolchain/toolchain-mbedtee-riscv64/Config.in
 @@ -0,0 +1,5 @@
@@ -19602,7 +19665,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +	depends on BR2_riscv && BR2_RISCV_64
 +	help
 +	  RISCV64 Prebuilt Toolchain with GCC
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash
 +++ buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.hash
 @@ -0,0 +1,4 @@
@@ -19610,7 +19673,7 @@ diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk'
 +sha256 6f2a491bfb289da104d4612c74cf38bcfea458b6452d875aea2508a76445880d riscv64-mbedtee-elf-15.2.0.tar.bz2
 +sha256 6aba0f3dee577a36339aa42746e14754d7610bb7dfdd55983ccb48e1adaa22ff riscv64-mbedtee-elf-16.1.0.tar.bz2
 +sha256 b6ec2ad7e91e9267a2ec1c10e5c4ebbe0cd3c5bfa295517e7a483830834dc743 riscv64-mbedtee-elf-16.2.0.tar.bz2
-diff -uprN '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk
 --- buildroot-ori/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk
 +++ buildroot/toolchain/toolchain-mbedtee-riscv64/toolchain-mbedtee-riscv64.mk
 @@ -0,0 +1,29 @@
