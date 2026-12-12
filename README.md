@@ -915,7 +915,7 @@ Applicable to platforms that run Linux (REE) alongside MbedTEE -- e.g. AArch32, 
 mbedtee-gp-client -r 1
 ```
 
-`-r 1` runs one complete round of all 2350 GlobalPlatform test cases. **Pass criterion**: All cases complete with no failure message and no crash.
+`-r 1` runs one complete round of all 2354 GlobalPlatform test cases. **Pass criterion**: All cases complete with no failure message and no crash.
 
 > [!NOTE]
 >
@@ -951,7 +951,7 @@ h: help.
 e: errexit on any test case failure
 r: repeat times of test rounds, default -1.
 s: specified the test case
-   if no specified case, all[2350] cases will be tested
+   if no specified case, all[2354] cases will be tested
 
    d3-26-21  d3-fe-f9  d3-de-ad  d3-28-c9  d3-87-46  29-ff-45  29-85-65  29-a6-7a
    29-7a-e2  29-8e-75  29-ab-17  29-13-74  29-4c-5c  29-0c-d9  29-d1-8f  29-60-85
