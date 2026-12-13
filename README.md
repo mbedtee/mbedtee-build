@@ -890,6 +890,10 @@ Run from the **MbedTEE console** (telnet port 5556 / 6556 / 7556, or stdio for T
 mbedtest -c
 ```
 
+`mbedtest -c` needs `CONFIG_MBEDTEST_CRYPTO=y`; the default defconfigs
+leave it off to keep `mbedtest.elf` small. Enable it before building
+the image used for the crypto self-tests.
+
 **Pass criterion**: Output ends with `Results: N passed, 0 failed`. Any failure indicates a crypto library or build issue and must be resolved before proceeding.
 
 ## Step 2 -- MbedTEE Full Kernel Tests (all platforms)
