@@ -18887,16 +18887,35 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/Config.in buildroot/tee/mbedtee/mbedtee-crypto/Config.in
 --- buildroot-ori/tee/mbedtee/mbedtee-crypto/Config.in
 +++ buildroot/tee/mbedtee/mbedtee-crypto/Config.in
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,24 @@
 +config BR2_PACKAGE_MBEDTEE_CRYPTO
 +	bool "mbedtee cryptotool"
 +	default n
 +   	help
 +		mbedtee - CryptoTool for crypt/signing TA
++
++if BR2_PACKAGE_MBEDTEE_CRYPTO
++
++config BR2_MBEDTEE_CRYPTO_SIGNER
++	string "crypto signer address (ip:port, empty = local server)"
++	default ""
++	help
++		Address of a cryptoserver running on another machine, written
++		as <ip>:<port>. The signing keys stay on that machine; this
++		build only fetches the deployable public keys from it.
++
++		Leave empty to start a cryptoserver during this build and read
++		its ephemeral port from cryptoserver.port. The keys are then
++		generated under the mbedtee-crypto build directory, which is
++		fine for a development build and wrong for production: those
++		private keys are lost by "make clean" and live on the build
++		machine.
++
++endif
 diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk buildroot/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
 +++ buildroot/tee/mbedtee/mbedtee-crypto/mbedtee-crypto.mk
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,94 @@
 +# =========================================================
 +# MBEDTEE CRYPTO
 +# =========================================================
@@ -18912,9 +18931,24 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +MBEDTEE_CRYPTO_SERVER = $(MBEDTEE_CRYPTO_DIR)/server/cryptoserver
 +MBEDTEE_CRYPTO_SERVER_PORT = $(MBEDTEE_CRYPTO_DIR)/server/cryptoserver.port
 +
++# BR2_MBEDTEE_CRYPTO_SIGNER="<ip>:<port>" points every use of cryptoclient at a
++# cryptoserver running on another machine.  That machine owns the key store;
++# this one never signs and never needs a private key.  Empty keeps the
++# development setup: a local server, started here, with an ephemeral port
++# that only the local port file knows.
++MBEDTEE_CRYPTO_SIGNER = $(call qstrip,$(BR2_MBEDTEE_CRYPTO_SIGNER))
++
++ifeq ($(MBEDTEE_CRYPTO_SIGNER),)
 +MBEDTEE_CRYPTO_TOOL = $(MBEDTEE_CRYPTO_TARGET_DIR)/cryptoclient \
 +	--port $$(cat $(MBEDTEE_CRYPTO_SERVER_PORT))
++else
++MBEDTEE_CRYPTO_SIGNER_IP = $(word 1,$(subst :, ,$(MBEDTEE_CRYPTO_SIGNER)))
++MBEDTEE_CRYPTO_SIGNER_PORT = $(word 2,$(subst :, ,$(MBEDTEE_CRYPTO_SIGNER)))
++MBEDTEE_CRYPTO_TOOL = $(MBEDTEE_CRYPTO_TARGET_DIR)/cryptoclient \
++	--ip $(MBEDTEE_CRYPTO_SIGNER_IP) --port $(MBEDTEE_CRYPTO_SIGNER_PORT)
++endif
 +
++ifeq ($(MBEDTEE_CRYPTO_SIGNER),)
 +define MBEDTEE_CRYPTO_ENSURE_SERVER
 +	@pgrep -f '^$(MBEDTEE_CRYPTO_SERVER)$$' > /dev/null || { \
 +		$(MBEDTEE_CRYPTO_SERVER); sleep 1; }
@@ -18924,9 +18958,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +	$(shell pkill -9 -f '^$(@D)/server/cryptoserver$$' 2>/dev/null; sleep 1)
 +endef
 +
-+define MBEDTEE_CRYPTO_BUILD_CMDS
-+	$(MBEDTEE_CRYPTO_KILL)
-+	$(BR2_MAKE) -C $(@D)/client
++define MBEDTEE_CRYPTO_BUILD_SERVER
 +	$(BR2_MAKE) -C $(@D)/server
 +endef
 +
@@ -18935,10 +18967,39 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +	OS_PLATFORM=$(BR2_PLATFORM_NAME); \
 +	if [ ! -f $$OS_PLATFORM/mbedtee-root.ec521 ] || \
 +	   [ ! -f $$OS_PLATFORM/mbedtee-root.ed25519 ] || \
-+	   [ ! -f $$OS_PLATFORM/mbedtee-root.rsa4096 ]; then \
-+		./cryptoserver --keygen $$OS_PLATFORM; \
++	   [ ! -f $$OS_PLATFORM/mbedtee-root.rsa4096 ] || \
++	   [ ! -f $$OS_PLATFORM/mbedtee-root.mldsa65 ] || \
++	   [ ! -f $$OS_PLATFORM/mbedtee-root.mldsa87 ] || \
++	   [ ! -f $$OS_PLATFORM/mbedtee-root.mlkem1024.dk ]; then \
++		./cryptoserver --keygen $$OS_PLATFORM || \
++			{ echo "keygen failed: $$OS_PLATFORM" >&2; exit 1; }; \
 +	fi; \
 +	echo "Keys ready for platform: $$OS_PLATFORM"
++endef
++else
++# Remote signer: nothing local to start or kill, no key generation, and no
++# signing binary either. Only cryptoclient is built and installed here.
++define MBEDTEE_CRYPTO_ENSURE_SERVER
++	@true
++endef
++
++define MBEDTEE_CRYPTO_KILL
++	@true
++endef
++
++define MBEDTEE_CRYPTO_BUILD_SERVER
++	@true
++endef
++
++define MBEDTEE_CRYPTO_KEYGEN
++	@true
++endef
++endif
++
++define MBEDTEE_CRYPTO_BUILD_CMDS
++	$(MBEDTEE_CRYPTO_KILL)
++	$(BR2_MAKE) -C $(@D)/client
++	$(MBEDTEE_CRYPTO_BUILD_SERVER)
 +endef
 +
 +define MBEDTEE_CRYPTO_INSTALL_TARGET_CMDS
@@ -18965,7 +19026,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-os/mbedtee-os.mk buildroot/tee/mbedtee/mbedtee-os/mbedtee-os.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-os/mbedtee-os.mk
 +++ buildroot/tee/mbedtee/mbedtee-os/mbedtee-os.mk
-@@ -0,0 +1,124 @@
+@@ -0,0 +1,125 @@
 +# =========================================================
 +# MBEDTEE OS
 +# =========================================================
@@ -19043,6 +19104,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +
 +define MBEDTEE_OS_FETCH_KEYS
 +	@if [ -d "$(@D)/platform/$(BR2_PLATFORM_NAME)" ]; then \
++		rm -f $(@D)/platform/$(BR2_PLATFORM_NAME)/mbedtee-root.*; \
 +		$(MBEDTEE_CRYPTO_TOOL) --keyget --platform $(BR2_PLATFORM_NAME) \
 +		  --keyout-dir $(@D)/platform/$(BR2_PLATFORM_NAME)/ 2>&1 > /dev/null; \
 +	fi
@@ -19160,7 +19222,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
 --- buildroot-ori/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
 +++ buildroot/tee/mbedtee/mbedtee-ta/mbedtee-globalplatform-ta/mbedtee-globalplatform-ta.mk
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,94 @@
 +# =========================================================
 +# MBEDTEE GlobalPlatform TestSuite TAs
 +# =========================================================
@@ -19212,7 +19274,8 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +
 +MBEDTEE_GLOBALPLATFORM_TA_MAKE_FLAGS += TAS="$(MBEDTEE_GLOBALPLATFORM_TAS)"
 +
-+# Distribute 18 TAs across all 12 sign-algos and 3 enc-algos.
++# Distribute 18 TAs across the 12 sign-algos and 3 enc-algos;
++# three use ML-DSA (two mldsa65, one mldsa87).
 +# Each entry: "TA_NAME sign-algo --enc-algo enc-algo"
 +define MBEDTEE_GLOBALPLATFORM_TA_CRYPTO_CMDS
 +        @mkdir -p $(MBEDTEE_GLOBALPLATFORM_TA_SIGN_OBJ)
@@ -19224,15 +19287,15 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +            "TTA_answerSuccessTo_OpenSession_Invoke rsa4096-pss-sha512 --enc-algo sm4-gcm" \
 +            "TTA_Arithmetical rsa4096-pss-sha512 --enc-algo chacha20-poly1305" \
 +            "TTA_answerErrorTo_Invoke ecdsa-p256-sha256 --enc-algo aes-256-gcm" \
-+            "TTA_answerErrorTo_OpenSession ecdsa-p256-sha256 --enc-algo sm4-gcm" \
++            "TTA_answerErrorTo_OpenSession mldsa65 --enc-algo sm4-gcm" \
 +            "TTA_check_OpenSession_with_4_parameters ecdsa-p384-sha384 --enc-algo chacha20-poly1305" \
 +            "TTA_Crypto ecdsa-p384-sha384 --enc-algo aes-256-gcm" \
 +            "TTA_TCF_MultipleInstanceTA ecdsa-p521-sha512 --enc-algo sm4-gcm" \
-+            "TTA_TCF_PanicAtCloseSession ecdsa-p521-sha512 --enc-algo chacha20-poly1305" \
++            "TTA_TCF_PanicAtCloseSession mldsa65 --enc-algo chacha20-poly1305" \
 +            "TTA_testingClientAPI_Parameters_Invoke ecdsa-bp256-sha256 --enc-algo aes-256-gcm" \
 +            "TTA_testingClientAPI ecdsa-bp256-sha256 --enc-algo sm4-gcm" \
 +            "TTA_testingClientAPI_Parameters_OpenSession ecdsa-bp384-sha384 --enc-algo chacha20-poly1305" \
-+            "TTA_Time ecdsa-bp384-sha384 --enc-algo aes-256-gcm" \
++            "TTA_Time mldsa87 --enc-algo aes-256-gcm" \
 +            "TTA_TCF_PanicAtCreation ecdsa-bp512-sha512 --enc-algo sm4-gcm" \
 +            "TTA_TCF_SingleInstanceTA ed25519 --enc-algo chacha20-poly1305"; do \
 +            set -- $$entry; TA=$$1; SIGN=$$2; shift 2; \
@@ -19312,7 +19375,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +define MBEDTEE_HELLOWORLD_TA_CRYPTO_CMDS
 +	@mkdir -p $(MBEDTEE_HELLOWORLD_TA_SIGN_OBJ)
 +	$(MBEDTEE_CRYPTO_TOOL) --type mbedtee-ta --platform $(BR2_PLATFORM_NAME) \
-+					--sign-algo ecdsa-p256-sha256 --enc-algo aes-256-gcm \
++					--sign-algo mldsa65 --enc-algo aes-256-gcm \
 +					--config-in $(@D)/$(MBEDTEE_HELLOWORLD_TA_NAME).config \
 +	        --object-in $(@D)/$(MBEDTEE_HELLOWORLD_TA_NAME) \
 +	        --object-out $(MBEDTEE_HELLOWORLD_TA_SIGN_OBJ)/$(MBEDTEE_HELLOWORLD_TA_NAME).o \

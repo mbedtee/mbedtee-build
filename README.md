@@ -991,15 +991,19 @@ In general, you can add your own trusted applications by referencing the **mbedt
 
   - Protocol V2: the TA ELF is encrypted and signed using the **mbedtee-crypto** tool with selectable algorithms:
 
-    - **Signature algorithms** (RSA-PSS, ECDSA, Ed25519):
+    - **Signature algorithms** (RSA-PSS, ECDSA, Ed25519, ML-DSA):
       - `rsa2048-pss-sha256`, `rsa3072-pss-sha256`, `rsa3072-pss-sha384`,
         `rsa4096-pss-sha256`, `rsa4096-pss-sha384`, `rsa4096-pss-sha512`
       - `ecdsa-p256-sha256`, `ecdsa-p384-sha384`, `ecdsa-p521-sha512`
       - `ecdsa-bp256-sha256`, `ecdsa-bp384-sha384`, `ecdsa-bp512-sha512` (Brainpool curves)
       - `ed25519`
+      - `mldsa44`, `mldsa65`, `mldsa87` (ML-DSA, FIPS 204)
 
     - **Encryption algorithms** (AEAD):
       - `aes-256-gcm`, `sm4-gcm`, `chacha20-poly1305`
+
+    - **Key agreement** (certificate body key wrapping):
+      - ECDH P-256 + ML-KEM-1024 mixed through HKDF-SHA256
 
   - The signing/encryption flow (`auth_ta` uses **verify-then-decrypt**):
     1. Verify the TA object's signature using the public key embedded in the certificate
