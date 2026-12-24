@@ -199,7 +199,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv32_qemu_virt_linux_config"
@@ -319,7 +319,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -371,7 +371,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_ast2600_linux_config"
@@ -422,7 +422,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_ast2700_linux_config"
@@ -469,7 +469,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_imx7d_linux_config"
@@ -620,7 +620,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_raspi4b_linux_config"
@@ -742,7 +742,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_virt_linux_config"
@@ -789,7 +789,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_virt_linux_emmc_config"
@@ -836,7 +836,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_virt_linux_config"
@@ -887,7 +887,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_ROOTFS_POST_IMAGE_SCRIPT="tee/linux/post-image-emmc.sh tee/post-image-blk.sh"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_qemu_virt_linux_emmc_config"
@@ -972,7 +972,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv32_qemu_virt_linux_config"
@@ -1092,7 +1092,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -1176,7 +1176,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +# BR2_ENABLE_LOCALE_PURGE is not set
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/riscv64_qemu_virt_linux_config"
@@ -1227,7 +1227,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_xlnx_versal_virt_linux_config"
@@ -1273,7 +1273,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_qemu_xlnx_zcu102_linux_config"
@@ -1357,7 +1357,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config"
@@ -1408,7 +1408,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca15_linux_config"
@@ -1457,7 +1457,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1502,7 +1502,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1551,7 +1551,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv7a_vexpress_ca5_linux_config"
@@ -1600,7 +1600,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1646,7 +1646,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -1692,7 +1692,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +BR2_SYSTEM_DEFAULT_PATH="/bin:/sbin:/usr/bin:/usr/sbin"
 +BR2_LINUX_KERNEL=y
 +BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.3.7"
++BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="7.4"
 +BR2_LINUX_KERNEL_PATCH="tee/linux/linux-patches/mbedtee-linux-$(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE).patch"
 +BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 +BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="tee/linux/linux-configs/armv8a_vexpress_linux_config"
@@ -14817,13 +14817,13 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 +-- 
 +2.43.0
 +
-diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch buildroot/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
---- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
-+++ buildroot/tee/linux/linux-patches/mbedtee-linux-7.3.7.patch
+diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--exclude=local.mk' buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.4.patch buildroot/tee/linux/linux-patches/mbedtee-linux-7.4.patch
+--- buildroot-ori/tee/linux/linux-patches/mbedtee-linux-7.4.patch
++++ buildroot/tee/linux/linux-patches/mbedtee-linux-7.4.patch
 @@ -0,0 +1,3728 @@
-+From fbde248ed4bd74147be6b47e83f4f1a3da95eb53 Mon Sep 17 00:00:00 2001
++From 966da976a07d97a935ad1bcd4703b837f45c8e09 Mon Sep 17 00:00:00 2001
 +From: Xing Loong <xing.xl.loong@gmail.com>
-+Date: Sat, 5 Dec 2026 00:14:08 +0800
++Date: Mon, 21 Dec 2026 21:31:25 +0800
 +Subject: [PATCH] tee: add MbedTEE driver
 +
 +This patch adds a Linux TEE driver that communicates with
@@ -14993,7 +14993,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 ++        };
 ++    };
 +diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+index 9bee5ce..1c77f1d 100644
++index 5471a06..aecca0d 100644
 +--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 ++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
 +@@ -1053,6 +1053,8 @@ patternProperties:
@@ -15176,10 +15176,10 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 ++- [2] ARM SMC Calling Convention: https://developer.arm.com/architectures/system-architectures/software-standards/smccc
 ++- [3] RISC-V IMSIC specification: https://github.com/riscv/riscv-aia
 +diff --git a/MAINTAINERS b/MAINTAINERS
-+index 782389b..742599a 100644
++index 108f16c..6906539 100644
 +--- a/MAINTAINERS
 ++++ b/MAINTAINERS
-+@@ -16250,6 +16250,15 @@ F:	Documentation/devicetree/bindings/net/dsa/maxlinear,mxl862xx.yaml
++@@ -16673,6 +16673,15 @@ F:	Documentation/devicetree/bindings/net/dsa/maxlinear,mxl862xx.yaml
 + F:	drivers/net/dsa/mxl862xx/
 + F:	net/dsa/tag_mxl862xx.c
 + 
@@ -18535,7 +18535,7 @@ diff -uprN --no-dereference '--exclude=.*' '--exclude=output' '--exclude=dl' '--
 ++	return invalid ? -EINVAL : 0;
 ++}
 +diff --git a/include/uapi/linux/tee.h b/include/uapi/linux/tee.h
-+index 5203977..2d30296 100644
++index 76815b0..7107b33 100644
 +--- a/include/uapi/linux/tee.h
 ++++ b/include/uapi/linux/tee.h
 +@@ -60,6 +60,7 @@
